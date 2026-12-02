@@ -1,0 +1,22 @@
+# Data & model
+pandas
+numpy
+scikit-learn
+lightgbm
+optuna
+
+# MLOps
+mlflow
+dvc
+pandera
+evidently
+
+# Serving
+fastapi
+uvicorn
+pydantic
+httpx
+
+# Test & lint
+pytest
+ruff
