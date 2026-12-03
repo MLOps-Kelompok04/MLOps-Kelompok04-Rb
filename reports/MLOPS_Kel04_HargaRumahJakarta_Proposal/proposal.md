@@ -30,3 +30,15 @@ Harga rumah dipengaruhi luas tanah, luas bangunan, kamar tidur, kamar mandi, car
 - **Ukuran:** 10.000 baris, 9 kolom
 - **Lisensi:** [ISI: lisensi dari halaman Kaggle]
 - **Simulasi data baru:** karena tidak ada tanggal listing, dataset dibagi dengan random seed tetap dan diversi dengan DVC. **80% data historis** dibagi 60:20:20 (latih 4.800, validasi 1.600, uji lama 1.600 baris). **20% data baru** (2.000 baris) disimpan terpisah untuk mensimulasikan data bulan berikutnya.
+
+## 4. Metrik Evaluasi dan Ambang Promosi
+
+Metrik: MAE (utama, satuan rupiah), MdAPE, RMSE, dan R². Baseline: Dummy Regressor, hanya pembanding bagi dua metode di atas.
+
+| Tahap                         | Aturan                                           | Data      |
+|-------------------------------|--------------------------------------------------|-----------|
+| Registrasi ke MLflow Registry | MAE tidak lebih dari 85% MAE baseline            | Uji lama  |
+| Promosi v2 menjadi champion   | MAE v2 turun minimal 5% dibanding v1             | Data baru |
+| Tanpa regresi                 | MAE v2 tidak memburuk lebih dari 3% dibanding v1 | Uji lama  |
+
+Jika syarat promosi tidak terpenuhi, v1 tetap champion. Retraining dipicu jika Evidently mendeteksi drift signifikan atau MAE pada data baru naik melebihi batas yang disepakati.
