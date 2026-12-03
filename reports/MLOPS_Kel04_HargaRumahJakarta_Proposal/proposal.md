@@ -23,3 +23,10 @@ Harga rumah dipengaruhi luas tanah, luas bangunan, kamar tidur, kamar mandi, car
 | 3  | Bagaimana menentukan secara objektif kapan model baru layak menggantikan model berjalan?          | Menetapkan aturan promosi berbasis ambang MAE (bagian 4).                                              |
 
 **Pengguna:** calon pembeli (estimasi sebelum membeli), penjual (pertimbangan harga jual), agen properti (alat bantu estimasi).
+
+## 3. Dataset dan Rencana Simulasi Data Baru
+
+- **Sumber:** [Jakarta House Price Dataset (Kaggle)](https://www.kaggle.com/datasets/abiyyurasyiq/jakarta-house-price-dataset)
+- **Ukuran:** 10.000 baris, 9 kolom
+- **Lisensi:** [ISI: lisensi dari halaman Kaggle]
+- **Simulasi data baru:** karena tidak ada tanggal listing, dataset dibagi dengan random seed tetap dan diversi dengan DVC. **80% data historis** dibagi 60:20:20 (latih 4.800, validasi 1.600, uji lama 1.600 baris). **20% data baru** (2.000 baris) disimpan terpisah untuk mensimulasikan data bulan berikutnya.
