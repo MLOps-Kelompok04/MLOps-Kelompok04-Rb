@@ -42,3 +42,9 @@ Metrik: MAE (utama, satuan rupiah), MdAPE, RMSE, dan R². Baseline: Dummy Regres
 | Tanpa regresi                 | MAE v2 tidak memburuk lebih dari 3% dibanding v1 | Uji lama  |
 
 Jika syarat promosi tidak terpenuhi, v1 tetap champion. Retraining dipicu jika Evidently mendeteksi drift signifikan atau MAE pada data baru naik melebihi batas yang disepakati.
+
+## 5. Arsitektur Pipeline
+
+Arsitektur pipeline MLOps yang dirancang untuk mendukung proses pengelolaan model prediksi harga rumah DKI Jakarta ditunjukkan pada gambar berikut.
+
+![Arsitektur Pipeline MLOps](arsitektur.png)
