@@ -1,0 +1,205 @@
+index,price,district,city,bed_rooms,bath_rooms,carport,land_area,building_area
+1,5353000000,Menteng,Jakarta Pusat,4,1,0,237.7,198.4
+2,3527000000,Kemang,Jakarta Barat,3,3,1,119,155.8
+3,4234500000,Tebet,Jakarta Timur,2,2,1,168.9,169.7
+4,9237500000,Cilandak,Jakarta Utara,3,3,0,336.8,391.3
+5,9082000000,Kelapa Gading,Jakarta Selatan,3,1,0,299.8,405.6
+6,3457000000,Puri Indah,Jakarta Pusat,4,1,2,110.2,157
+7,1792500000,Cipayung,Jakarta Barat,4,3,0,74.1,70.1
+8,7302000000,Pondok Indah,Jakarta Timur,4,4,0,242.1,325.4
+9,1456500000,Sunter,Jakarta Utara,4,2,0,69,51.1
+10,4316500000,Kebayoran Baru,Jakarta Selatan,5,3,0,145,191.1
+11,2084500000,Menteng,Jakarta Pusat,3,3,0,75.1,88.9
+12,8418500000,Kemang,Jakarta Barat,4,1,1,300.2,361.1
+13,3217500000,Tebet,Jakarta Timur,2,1,1,150.9,113.9
+14,1928000000,Cilandak,Jakarta Utara,4,1,1,64.1,85.8
+15,1918500000,Kelapa Gading,Jakarta Selatan,3,3,1,63,85.9
+16,5906500000,Puri Indah,Jakarta Pusat,2,1,0,282.4,205.5
+17,5234500000,Cipayung,Jakarta Barat,5,4,1,187.6,223.9
+18,6259000000,Pondok Indah,Jakarta Timur,2,2,0,208.6,278.2
+19,10148500000,Sunter,Jakarta Utara,4,2,0,368.5,430.9
+20,9445000000,Kebayoran Baru,Jakarta Selatan,4,1,2,385.6,372.6
+21,5236000000,Menteng,Jakarta Pusat,4,1,0,213.7,206.6
+22,3679000000,Kemang,Jakarta Barat,5,1,0,133.3,156.4
+23,8390000000,Tebet,Jakarta Timur,4,4,2,288.5,367
+24,5849000000,Cilandak,Jakarta Utara,3,3,2,281.3,202.4
+25,3190500000,Kelapa Gading,Jakarta Selatan,3,4,0,134.7,122.9
+26,4403000000,Puri Indah,Jakarta Pusat,2,1,1,203.6,157.8
+27,4126500000,Cipayung,Jakarta Barat,5,1,0,169.2,162.3
+28,2273000000,Pondok Indah,Jakarta Timur,5,4,0,74.3,102
+29,8286000000,Sunter,Jakarta Utara,5,1,2,347.4,320.8
+30,3018000000,Kebayoran Baru,Jakarta Selatan,4,3,1,125.4,117.6
+31,12208500000,Menteng,Jakarta Pusat,2,1,0,377.4,562.3
+32,2969000000,Kemang,Jakarta Barat,5,1,2,123.5,115.6
+33,2809000000,Tebet,Jakarta Timur,4,3,2,101.5,119.6
+34,5720000000,Cilandak,Jakarta Utara,3,4,1,178.4,262.4
+35,7394500000,Kelapa Gading,Jakarta Selatan,3,3,2,335.5,269.3
+36,11064500000,Puri Indah,Jakarta Pusat,2,1,0,379.7,484.5
+37,3221000000,Cipayung,Jakarta Barat,3,3,1,102.5,146.4
+38,4685500000,Pondok Indah,Jakarta Timur,5,4,0,173.5,196.7
+39,7497000000,Sunter,Jakarta Utara,4,4,2,314.1,290.4
+40,4486500000,Kebayoran Baru,Jakarta Selatan,3,3,2,144,203.1
+41,4200000000,Menteng,Jakarta Pusat,4,1,0,137.7,188.2
+42,10364500000,Kemang,Jakarta Barat,4,1,1,333.7,468.5
+43,6818000000,Tebet,Jakarta Timur,5,4,2,218.6,308.8
+44,3704500000,Cilandak,Jakarta Utara,5,1,1,131.8,159.1
+45,8240500000,Kelapa Gading,Jakarta Selatan,4,3,0,334,326.7
+46,7195000000,Puri Indah,Jakarta Pusat,4,3,0,240.1,319.6
+47,1646500000,Cipayung,Jakarta Barat,4,1,2,77.8,57.9
+48,3778000000,Pondok Indah,Jakarta Timur,2,2,0,159.1,145.8
+49,6356500000,Sunter,Jakarta Utara,5,2,1,214.3,280.9
+50,8511500000,Kebayoran Baru,Jakarta Selatan,4,4,1,351.2,333.3
+51,6749000000,Menteng,Jakarta Pusat,2,4,1,268.4,271
+52,8715000000,Kemang,Jakarta Barat,5,1,1,359.4,341.4
+53,1580000000,Tebet,Jakarta Timur,5,4,2,65.6,61.6
+54,5714000000,Cilandak,Jakarta Utara,4,1,2,199.7,247.8
+55,11214000000,Kelapa Gading,Jakarta Selatan,4,4,0,379.8,494.4
+56,2140000000,Puri Indah,Jakarta Pusat,2,2,1,74.5,93
+57,3728000000,Cipayung,Jakarta Barat,4,2,1,134.3,159
+58,6208500000,Pondok Indah,Jakarta Timur,4,3,0,286.2,223.1
+59,9709000000,Sunter,Jakarta Utara,2,4,0,392.8,385.4
+60,2560500000,Kebayoran Baru,Jakarta Selatan,2,3,1,112.8,95.5
+61,3440500000,Menteng,Jakarta Pusat,4,1,2,121.3,148.5
+62,8735500000,Kemang,Jakarta Barat,2,3,1,352.6,347.3
+63,3790000000,Tebet,Jakarta Timur,4,2,1,126.4,168.4
+64,5668000000,Cilandak,Jakarta Utara,4,3,2,199.9,244.6
+65,4477500000,Kelapa Gading,Jakarta Selatan,5,3,0,165.9,187.9
+66,7683500000,Puri Indah,Jakarta Pusat,5,3,0,260.3,338.7
+67,7395000000,Cipayung,Jakarta Barat,3,4,1,352.2,258.2
+68,6377000000,Pondok Indah,Jakarta Timur,3,2,0,251.3,257.6
+69,4341000000,Sunter,Jakarta Utara,2,4,1,165,179.4
+70,3731000000,Kebayoran Baru,Jakarta Selatan,4,2,0,124.1,166
+71,5297000000,Menteng,Jakarta Pusat,3,4,2,230.3,199.6
+72,8496000000,Kemang,Jakarta Barat,5,4,1,277.5,381.4
+73,3044000000,Tebet,Jakarta Timur,4,2,0,97.1,138.2
+74,2813000000,Cilandak,Jakarta Utara,4,4,1,112.4,112.6
+75,1748000000,Kelapa Gading,Jakarta Selatan,2,2,0,61.7,75.4
+76,10375000000,Puri Indah,Jakarta Pusat,2,1,2,341.2,464.2
+77,7893000000,Cipayung,Jakarta Barat,3,3,0,329.4,306.6
+78,6084500000,Pondok Indah,Jakarta Timur,4,1,0,281.3,218.1
+79,9544500000,Sunter,Jakarta Utara,4,4,1,304.8,433.1
+80,6081000000,Kebayoran Baru,Jakarta Selatan,4,4,1,197.4,273.8
+81,9554500000,Menteng,Jakarta Pusat,5,4,2,335.8,413.1
+82,7920000000,Kemang,Jakarta Barat,2,4,2,348.3,295.8
+83,8699000000,Tebet,Jakarta Timur,4,4,2,336.8,355.4
+84,8415000000,Cilandak,Jakarta Utara,5,1,0,339,335
+85,2464500000,Kelapa Gading,Jakarta Selatan,4,4,2,80.4,110.7
+86,3069500000,Puri Indah,Jakarta Pusat,3,4,1,95.3,141.1
+87,8124500000,Cipayung,Jakarta Barat,2,4,1,389.3,282.1
+88,2383500000,Pondok Indah,Jakarta Timur,4,3,0,104.1,89.5
+89,5467000000,Sunter,Jakarta Utara,4,1,0,217.9,219.2
+90,4992000000,Kebayoran Baru,Jakarta Selatan,4,4,2,153.9,230.2
+91,1790000000,Menteng,Jakarta Pusat,3,3,1,74.9,69.4
+92,9418500000,Kemang,Jakarta Barat,5,4,2,387.9,369.3
+93,7545500000,Tebet,Jakarta Timur,2,2,2,356.6,265.3
+94,10176000000,Cilandak,Jakarta Utara,5,2,2,326.4,460.8
+95,7559500000,Kelapa Gading,Jakarta Selatan,3,4,0,271.3,323.1
+96,6939000000,Puri Indah,Jakarta Pusat,3,4,1,290.4,269
+97,2569500000,Cipayung,Jakarta Barat,3,1,0,97.2,106.5
+98,6545500000,Pondok Indah,Jakarta Timur,4,2,1,292.9,241.1
+99,10788000000,Sunter,Jakarta Utara,4,4,1,336.9,494.6
+100,5407500000,Kebayoran Baru,Jakarta Selatan,3,2,0,199.2,227.7
+101,5630000000,Menteng,Jakarta Pusat,2,1,2,191.3,247.8
+102,6265000000,Kemang,Jakarta Barat,4,2,2,206.2,280.2
+103,9302000000,Tebet,Jakarta Timur,2,2,0,291.8,425.6
+104,5090500000,Cilandak,Jakarta Utara,2,2,2,188.5,213.7
+105,6481000000,Kelapa Gading,Jakarta Selatan,3,4,0,274,249.4
+106,6782000000,Puri Indah,Jakarta Pusat,3,3,0,284.9,262.2
+107,2305000000,Cipayung,Jakarta Barat,2,2,0,102.1,85.6
+108,5742500000,Pondok Indah,Jakarta Timur,2,1,2,184.1,260.1
+109,7411500000,Sunter,Jakarta Utara,2,2,0,352.8,258.9
+110,10933500000,Kebayoran Baru,Jakarta Selatan,2,3,2,354.6,492.5
+111,7604500000,Menteng,Jakarta Pusat,2,3,2,355,270.3
+112,2421000000,Kemang,Jakarta Barat,2,4,0,102,93.4
+113,3185500000,Tebet,Jakarta Timur,2,1,0,112.6,137.3
+114,6802500000,Cilandak,Jakarta Utara,4,2,0,233.1,298.1
+115,5999500000,Kelapa Gading,Jakarta Selatan,5,3,1,225.7,249.5
+116,5659000000,Puri Indah,Jakarta Pusat,2,4,0,259.6,204.2
+117,7731000000,Cipayung,Jakarta Barat,5,4,1,332.1,294
+118,1604000000,Pondok Indah,Jakarta Timur,4,3,0,76.1,56.2
+119,2798500000,Sunter,Jakarta Utara,2,4,1,92.5,124.9
+120,3369500000,Kebayoran Baru,Jakarta Selatan,5,1,2,132.2,136.5
+121,3498000000,Menteng,Jakarta Pusat,4,2,0,108.6,160.8
+122,3836500000,Kemang,Jakarta Barat,3,1,1,182.8,133.9
+123,1622500000,Tebet,Jakarta Timur,2,3,2,65.2,64.7
+124,7834000000,Cilandak,Jakarta Utara,2,3,1,373.9,273
+125,5715500000,Kelapa Gading,Jakarta Selatan,2,2,0,216.8,236.5
+126,8097000000,Puri Indah,Jakarta Pusat,5,4,0,289.5,346.8
+127,2972000000,Cipayung,Jakarta Barat,5,1,0,118.4,119.2
+128,10056000000,Pondok Indah,Jakarta Timur,3,3,0,340.2,443.6
+129,1924000000,Sunter,Jakarta Utara,3,1,2,62.2,86.8
+130,8492000000,Kebayoran Baru,Jakarta Selatan,4,1,1,308.3,360.6
+131,2977500000,Menteng,Jakarta Pusat,2,3,2,119.4,118.9
+132,5819000000,Kemang,Jakarta Barat,3,2,2,282.5,199.6
+133,7117000000,Tebet,Jakarta Timur,4,4,2,311.2,267
+134,8776000000,Cilandak,Jakarta Utara,2,3,1,274.9,401.8
+135,3293000000,Kelapa Gading,Jakarta Selatan,4,2,1,117.2,141.4
+136,8327000000,Puri Indah,Jakarta Pusat,5,2,0,260.9,381.2
+137,2304500000,Cipayung,Jakarta Barat,5,2,1,89.9,93.7
+138,10449500000,Pondok Indah,Jakarta Timur,2,1,2,332.6,474.9
+139,7898000000,Sunter,Jakarta Utara,5,4,1,337.4,301.6
+140,9908000000,Kebayoran Baru,Jakarta Selatan,3,2,0,335,437.2
+141,6862000000,Menteng,Jakarta Pusat,5,3,2,324.7,241
+142,6436000000,Kemang,Jakarta Barat,5,1,2,244,266.4
+143,7017500000,Tebet,Jakarta Timur,2,2,0,299,268.5
+144,3587000000,Cilandak,Jakarta Utara,2,2,1,165.5,128.8
+145,9918500000,Kelapa Gading,Jakarta Selatan,2,3,2,305.6,457.5
+146,8477000000,Puri Indah,Jakarta Pusat,4,3,2,374.9,315.2
+147,7185000000,Cipayung,Jakarta Barat,3,2,0,343.8,249.8
+148,1998500000,Pondok Indah,Jakarta Timur,2,2,2,71.9,85.3
+149,5145500000,Sunter,Jakarta Utara,5,2,1,166.1,232.3
+150,5508000000,Kebayoran Baru,Jakarta Selatan,4,4,2,253.2,198.4
+151,8883500000,Menteng,Jakarta Pusat,2,4,2,301.7,391.1
+152,8670500000,Kemang,Jakarta Barat,2,4,0,326,360.7
+153,3853500000,Tebet,Jakarta Timur,2,2,2,184.2,134.1
+154,6435000000,Cilandak,Jakarta Utara,4,1,0,287.7,237.2
+155,6548500000,Kelapa Gading,Jakarta Selatan,4,3,1,298.9,237.3
+156,9129000000,Puri Indah,Jakarta Pusat,4,2,1,348.9,376
+157,7504500000,Cipayung,Jakarta Barat,4,3,0,339.3,274.1
+158,2749500000,Pondok Indah,Jakarta Timur,4,3,1,90.3,123.1
+159,6329500000,Sunter,Jakarta Utara,2,1,2,239.2,262.5
+160,3521000000,Kebayoran Baru,Jakarta Selatan,4,2,2,154.1,132
+161,5035500000,Menteng,Jakarta Pusat,3,3,0,200.4,202.1
+162,5511500000,Kemang,Jakarta Barat,3,1,0,261.8,192.9
+163,5066000000,Tebet,Jakarta Timur,5,3,1,165.5,227.4
+164,3422500000,Cilandak,Jakarta Utara,3,1,0,138.4,135.9
+165,11218000000,Kelapa Gading,Jakarta Selatan,2,3,0,345.7,517.4
+166,3360000000,Puri Indah,Jakarta Pusat,4,3,0,129.9,137.4
+167,6337000000,Cipayung,Jakarta Barat,3,2,0,282.4,234.2
+168,6162000000,Pondok Indah,Jakarta Timur,2,2,2,208.2,272
+169,2403500000,Sunter,Jakarta Utara,4,3,2,74.6,110.5
+170,6477500000,Kebayoran Baru,Jakarta Selatan,4,4,1,292.7,236.7
+171,8169000000,Menteng,Jakarta Pusat,4,2,2,374.1,295.2
+172,6200000000,Kemang,Jakarta Barat,4,2,1,201.8,278.8
+173,3295500000,Tebet,Jakarta Timur,4,1,2,109.8,146.5
+174,3301000000,Cilandak,Jakarta Utara,3,2,2,110.5,146.4
+175,6710000000,Kelapa Gading,Jakarta Selatan,5,1,1,220.7,300.2
+176,8706000000,Puri Indah,Jakarta Pusat,4,4,0,353.4,344.8
+177,2565000000,Cipayung,Jakarta Barat,4,1,1,83.7,115.2
+178,6651000000,Pondok Indah,Jakarta Timur,5,3,0,244.5,280.4
+179,5538000000,Sunter,Jakarta Utara,4,1,1,258.6,196.8
+180,3811500000,Kebayoran Baru,Jakarta Selatan,3,3,2,145.2,157.3
+181,8559500000,Menteng,Jakarta Pusat,3,1,1,367.1,325.9
+182,2544000000,Kemang,Jakarta Barat,3,4,0,93.6,107.2
+183,1856500000,Tebet,Jakarta Timur,5,2,1,84.7,67.3
+184,5152000000,Cilandak,Jakarta Utara,4,3,2,162.1,235.4
+185,5772000000,Kelapa Gading,Jakarta Selatan,5,1,0,260.7,211
+186,4838500000,Puri Indah,Jakarta Pusat,5,4,0,194.8,192.7
+187,4028500000,Cipayung,Jakarta Barat,5,1,2,190.6,141.5
+188,9059500000,Pondok Indah,Jakarta Timur,4,3,1,343.9,374.7
+189,11659500000,Sunter,Jakarta Utara,2,2,0,395.4,513.7
+190,5605500000,Kebayoran Baru,Jakarta Selatan,3,2,1,218.4,228.1
+191,4521000000,Menteng,Jakarta Pusat,5,4,1,165.6,191
+192,7892000000,Kemang,Jakarta Barat,2,4,2,320.6,312.4
+193,8873000000,Tebet,Jakarta Timur,4,4,2,310.7,384.4
+194,1729500000,Cilandak,Jakarta Utara,5,2,0,66.6,70.9
+195,10451000000,Kelapa Gading,Jakarta Selatan,2,1,2,336.5,472.4
+196,10274500000,Puri Indah,Jakarta Pusat,4,1,0,346,454.3
+197,10551500000,Cipayung,Jakarta Barat,3,2,1,388.4,444.5
+198,10569000000,Pondok Indah,Jakarta Timur,2,3,1,337.8,479.4
+199,7277000000,Sunter,Jakarta Utara,5,3,2,227.3,333.6
+200,5361500000,Kebayoran Baru,Jakarta Selatan,3,2,1,167,246.1
+201,5000000,Menteng,Jakarta Pusat,3,2,1,100.0,120.0
+202,2500000000,Tebet,Jakarta Selatan,0,2,1,120.0,150.0
+203,3000000000,Kemang,Jakarta Selatan,3,2,1,,160.0
+204,5353000000,Menteng,Jakarta Pusat,4,1,0,237.7,198.4

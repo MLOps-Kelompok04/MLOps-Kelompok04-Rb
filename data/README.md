@@ -23,4 +23,9 @@ Data mentah dilacak dengan DVC (`raw.dvc`), bukan disimpan di Git.
 - 526 baris duplikat
 
 ## Sumber dan lisensi
-TODO: isi tautan dan lisensi dataset.
+- Sumber: [Jakarta House Price Dataset (Kaggle)](https://www.kaggle.com/datasets/abiyyurasyiq/jakarta-house-price-dataset)
+- Lisensi: MIT License
+
+## Pipeline data (`dvc repro`)
+1. `clean_validate` (`src/data/clean_validate.py`): membuang kolom `index`, menghapus duplikat dan nilai hilang, menyaring outlier ekstrem (`price` Rp100 juta–Rp100 miliar, kamar 1–20, carport 0–10, luas 10–10.000 m²), dan memvalidasi skema dengan Pandera -> `data/processed/clean.csv`.
+2. `split` (`src/data/split.py`): memisahkan 20% `data/new_batch/new_batch.csv` (simulasi covariate drift via `favored_weight` & pergeseran harga `price_shift: 0.25`) dan 80% data historis menjadi `train.csv` (60%), `val.csv` (20%), dan `test.csv` (20%) dengan `random_state=42`.

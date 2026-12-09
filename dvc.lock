@@ -1,0 +1,83 @@
+schema: '2.0'
+stages:
+  clean_validate:
+    cmd: python -m src.data.clean_validate
+    deps:
+    - path: data/raw/jakarta_house.csv
+      hash: md5
+      md5: 7ea7c6f0e038584c85c552efee456081
+      size: 568515
+    - path: src/data/clean_validate.py
+      hash: md5
+      md5: c211ce2e91cf9d1fc77227c08c5e58f3
+      size: 4176
+    - path: src/data/config.py
+      hash: md5
+      md5: f9ddcf264f4d1946f29aeca2182cee2a
+      size: 282
+    params:
+      params.yaml:
+        clean:
+          raw_path: data/raw/jakarta_house.csv
+          clean_path: data/processed/clean.csv
+          min_price: 100000000
+          max_price: 100000000000
+          min_rooms: 1
+          max_rooms: 20
+          min_carport: 0
+          max_carport: 10
+          min_area: 10.0
+          max_area: 10000.0
+    outs:
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: 0fd2b0ee39fc60cb96e33f4e4fdb4f4d
+      size: 522454
+  split:
+    cmd: python -m src.data.split
+    deps:
+    - path: data/processed/clean.csv
+      hash: md5
+      md5: 0fd2b0ee39fc60cb96e33f4e4fdb4f4d
+      size: 522454
+    - path: src/data/config.py
+      hash: md5
+      md5: f9ddcf264f4d1946f29aeca2182cee2a
+      size: 282
+    - path: src/data/split.py
+      hash: md5
+      md5: 8a82d31a4022634bdc43de7d2463d9c0
+      size: 3350
+    params:
+      params.yaml:
+        split:
+          clean_path: data/processed/clean.csv
+          processed_dir: data/processed
+          new_batch_path: data/new_batch/new_batch.csv
+          random_state: 42
+          new_batch_ratio: 0.2
+          train_ratio: 0.6
+          val_ratio: 0.2
+          test_ratio: 0.2
+          favored_cities:
+          - Jakarta Selatan
+          - Jakarta Pusat
+          favored_weight: 2.5
+          price_shift: 0.25
+    outs:
+    - path: data/new_batch/new_batch.csv
+      hash: md5
+      md5: ad2b980661281491056e4f09e9325a46
+      size: 105192
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 21b2e5169c41591e358ebc19b78a56dd
+      size: 83632
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 3e92571dac09a1c09779fa5ab7a83c51
+      size: 250595
+    - path: data/processed/val.csv
+      hash: md5
+      md5: f3be3ee14c3f9969adf5821ab8073bba
+      size: 83428
