@@ -1,0 +1,5 @@
+outs:
+- md5: 7ea7c6f0e038584c85c552efee456081
+  size: 568515
+  hash: md5
+  path: jakarta_house.csv

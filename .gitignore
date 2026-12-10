@@ -18,9 +18,9 @@ mlflow.db
 logs/
 
 # Data besar dilacak DVC, bukan Git
-/data/raw/
+/data/raw/*.csv
 /data/processed/
-/data/new_batch/
+data/new_batch/
 
 # OS / editor
 .DS_Store
