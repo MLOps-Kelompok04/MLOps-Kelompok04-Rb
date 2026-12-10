@@ -2,8 +2,9 @@
 pandas
 numpy
 scikit-learn
-lightgbm
+xgboost
 optuna
+pyyaml
 
 # MLOps
 mlflow
@@ -18,5 +19,6 @@ pydantic
 httpx
 
 # Test & lint
+matplotlib
 pytest
 ruff

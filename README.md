@@ -52,7 +52,7 @@ TODO: tabel perbandingan metrik (MAE, MdAPE, RMSE, R2) v1 vs v2.
 | A (Refa Destiny Pranata) | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
 | B (TODO nama) | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
 | C (TODO nama) | FastAPI, Docker, Compose, logging request | `feat/api` |
-| D (TODO nama) | CI/CD, test suite, monitoring Evidently, trigger | `feat/ci-monitoring` |
+| D (Ridho Benedictus Togi Manik) | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |
 
 Semua anggota ikut menulis README dan slide serta saling mereview PR.
 Alur kerja Git: lihat [CONTRIBUTING.md](CONTRIBUTING.md).
