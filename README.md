@@ -16,8 +16,8 @@ Pengguna model: agen properti atau platform listing yang butuh estimasi harga aw
 ## 2. Dataset
 
 - Berkas: `jakarta_house.csv` (10.000 baris, 9 kolom)
-- Sumber: TODO (isi tautan Kaggle/HuggingFace)
-- Lisensi: TODO (wajib diisi)
+- Sumber: [Jakarta House Price Dataset (Kaggle)](https://www.kaggle.com/datasets/abiyyurasyiq/jakarta-house-price-dataset)
+- Lisensi: MIT License
 - Kolom: `price`, `district`, `city`, `bed_rooms`, `bath_rooms`, `carport`, `land_area`, `building_area`
 - Data mentah TIDAK disimpan di Git, tetapi dilacak DVC (lihat `data/README.md`).
 
@@ -49,7 +49,7 @@ TODO: tabel perbandingan metrik (MAE, MdAPE, RMSE, R2) v1 vs v2.
 
 | Anggota | Fokus | Branch |
 |---|---|---|
-| A (TODO nama) | Data, DVC, validasi, split, simulasi batch baru | `feat/data` |
+| A (Refa Destiny Pranata) | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
 | B (TODO nama) | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
 | C (TODO nama) | FastAPI, Docker, Compose, logging request | `feat/api` |
 | D (Ridho Benedictus Togi Manik) | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |

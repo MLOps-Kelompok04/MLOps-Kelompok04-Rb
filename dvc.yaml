@@ -1,0 +1,25 @@
+stages:
+  clean_validate:
+    cmd: python -m src.data.clean_validate
+    deps:
+      - data/raw/jakarta_house.csv
+      - src/data/clean_validate.py
+      - src/data/config.py
+    params:
+      - clean
+    outs:
+      - data/processed/clean.csv
+
+  split:
+    cmd: python -m src.data.split
+    deps:
+      - data/processed/clean.csv
+      - src/data/split.py
+      - src/data/config.py
+    params:
+      - split
+    outs:
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - data/processed/test.csv
+      - data/new_batch/new_batch.csv

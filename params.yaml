@@ -1,0 +1,54 @@
+clean:
+  raw_path: data/raw/jakarta_house.csv
+  clean_path: data/processed/clean.csv
+  min_price: 100000000
+  max_price: 100000000000
+  min_rooms: 1
+  max_rooms: 20
+  min_carport: 0
+  max_carport: 10
+  min_area: 10.0
+  max_area: 10000.0
+
+split:
+  clean_path: data/processed/clean.csv
+  processed_dir: data/processed
+  new_batch_path: data/new_batch/new_batch.csv
+  random_state: 42
+  new_batch_ratio: 0.20
+  train_ratio: 0.60
+  val_ratio: 0.20
+  test_ratio: 0.20
+  favored_cities:
+    - Jakarta Selatan
+    - Jakarta Pusat
+  favored_weight: 2.5
+  price_shift: 0.25
+
+train:
+  data_dir: data/processed
+  experiment_name: harga-rumah-jakarta
+  model_name: harga-rumah
+  random_state: 42
+  n_trials: 15
+  ridge:
+    alpha: 1.0
+  rf_small:
+    n_estimators: 100
+    max_depth: 10
+  rf_large:
+    n_estimators: 300
+    max_depth: 20
+  xgb_small:
+    n_estimators: 100
+    max_depth: 4
+    learning_rate: 0.1
+  xgb_large:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+
+promotion:
+  registry_max_ratio: 0.85
+  min_improvement_new: 0.05
+  max_regression_old: 0.03
