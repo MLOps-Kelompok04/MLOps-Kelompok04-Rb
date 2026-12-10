@@ -4,6 +4,7 @@ numpy
 scikit-learn
 xgboost
 optuna
+pyyaml
 
 # MLOps
 mlflow
@@ -18,5 +19,6 @@ pydantic
 httpx
 
 # Test & lint
+matplotlib
 pytest
 ruff
