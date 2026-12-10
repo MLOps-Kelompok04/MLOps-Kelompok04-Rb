@@ -63,12 +63,19 @@ def git_commit():
 
 
 def log_model_compat(model):
-    """Catat model ke MLflow; kompatibel dengan MLflow 2.x dan 3.x."""
-    try:
-        mlflow.sklearn.log_model(model, name="model")
-    except TypeError:
-        mlflow.sklearn.log_model(model, artifact_path="model")
+    """Catat model ke MLflow; kompatibel dengan MLflow 2.x dan 3.x.
 
+    Pakai cloudpickle agar tidak memicu skops (yang memindai seluruh sklearn
+    dan ikut memuat torch).
+    """
+    try:
+        mlflow.sklearn.log_model(
+            model, name="model", serialization_format="cloudpickle"
+        )
+    except TypeError:
+        mlflow.sklearn.log_model(
+            model, artifact_path="model", serialization_format="cloudpickle"
+        )
 
 def run_experiment(
     run_name,
