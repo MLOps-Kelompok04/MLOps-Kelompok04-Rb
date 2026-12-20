@@ -63,19 +63,26 @@ def git_commit():
 
 
 def log_model_compat(model):
-    """Catat model ke MLflow; kompatibel dengan MLflow 2.x dan 3.x.
+    """Catat model ke MLflow; kompatibel dengan MLflow 2.x dan 3.x."""
+    trusted_types = [
+        "sklearn.tree._tree.Tree",
+        "xgboost.core.Booster",
+        "xgboost.sklearn.XGBRegressor",
+    ]
 
-    Pakai cloudpickle agar tidak memicu skops (yang memindai seluruh sklearn
-    dan ikut memuat torch).
-    """
     try:
         mlflow.sklearn.log_model(
-            model, name="model", serialization_format="cloudpickle"
+            model,
+            name="model",
+            skops_trusted_types=trusted_types,
         )
     except TypeError:
         mlflow.sklearn.log_model(
-            model, artifact_path="model", serialization_format="cloudpickle"
+            model,
+            artifact_path="model",
+            skops_trusted_types=trusted_types,
         )
+
 
 def run_experiment(
     run_name,
