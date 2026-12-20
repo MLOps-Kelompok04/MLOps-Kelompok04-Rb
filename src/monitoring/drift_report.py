@@ -33,6 +33,7 @@ NUMERIC_FEATURES = [
     "land_area",
     "building_area",
 ]
+MAIN_FEATURES = ["land_area", "building_area", "district"]
 TARGET_COLUMN = "price"
 
 
@@ -54,8 +55,12 @@ def load_current_data(path: str | Path) -> pd.DataFrame:
             record = json.loads(line)
             if isinstance(record.get("input"), dict):
                 flat = dict(record["input"])
-                if "output" in record:
-                    flat["predicted_price"] = record["output"]
+                output_val = record.get("output")
+                if isinstance(output_val, dict):
+                    if "prediksi_harga" in output_val:
+                        flat["predicted_price"] = output_val["prediksi_harga"]
+                elif output_val is not None:
+                    flat["predicted_price"] = output_val
                 elif "prediksi_harga" in record:
                     flat["predicted_price"] = record["prediksi_harga"]
                 if "price" in record:
@@ -103,17 +108,22 @@ def compute_regression_metrics(
     y_true: pd.Series | np.ndarray,
     y_pred: pd.Series | np.ndarray,
 ) -> dict[str, float]:
-    """Hitung MAE dan MdAPE (dalam persen) pada harga asli."""
+    """Hitung MAE, MdAPE (%), RMSE, dan R2 pada harga asli."""
     yt = np.asarray(y_true, dtype=float)
     yp = np.asarray(y_pred, dtype=float)
-    abs_err = np.abs(yt - yp)
+    err = yt - yp
+    abs_err = np.abs(err)
     mae = float(np.mean(abs_err))
+    rmse = float(np.sqrt(np.mean(err**2)))
+    ss_res = float(np.sum(err**2))
+    ss_tot = float(np.sum((yt - np.mean(yt)) ** 2))
+    r2 = float(1.0 - ss_res / ss_tot) if ss_tot > 0 else 0.0
     nonzero = yt != 0
     if np.any(nonzero):
         mdape = float(np.median(abs_err[nonzero] / np.abs(yt[nonzero])) * 100.0)
     else:
         mdape = 0.0
-    return {"mae": mae, "mdape": mdape}
+    return {"mae": mae, "mdape": mdape, "rmse": rmse, "r2": r2}
 
 
 def _run_evidently_report(
@@ -159,14 +169,15 @@ def generate_drift_report(
     psi_by_feature = {
         col: compute_psi(reference_df[col], current_df[col]) for col in cols
     }
-    numeric_cols = [c for c in NUMERIC_FEATURES if c in psi_by_feature]
-    psi_pool = numeric_cols if numeric_cols else cols
+    main_cols = [c for c in MAIN_FEATURES if c in psi_by_feature]
+    psi_pool = main_cols if main_cols else cols
     max_psi = max(psi_by_feature[c] for c in psi_pool)
 
     summary: dict[str, Any] = {
         "n_reference": len(reference_df),
         "n_current": len(current_df),
         "features": cols,
+        "main_features": psi_pool,
         "psi_by_feature": psi_by_feature,
         "max_psi": float(max_psi),
         "report_html": str(html_path),
@@ -178,11 +189,13 @@ def generate_drift_report(
             metrics = compute_regression_metrics(valid[target_col], valid[pred_col])
             summary["mae_new"] = metrics["mae"]
             summary["mdape_new"] = metrics["mdape"]
+            summary["rmse_new"] = metrics["rmse"]
+            summary["r2_new"] = metrics["r2"]
             if val_mae is not None and val_mae > 0:
+                ratio = float((metrics["mae"] - val_mae) / val_mae)
                 summary["mae_val"] = float(val_mae)
-                summary["mae_increase_ratio"] = float(
-                    (metrics["mae"] - val_mae) / val_mae
-                )
+                summary["mae_increase_ratio"] = ratio
+                summary["mae_increase_pct"] = ratio * 100.0
 
     if output_json is not None:
         json_path = Path(output_json)

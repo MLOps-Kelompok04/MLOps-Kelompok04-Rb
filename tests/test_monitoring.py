@@ -48,6 +48,8 @@ def test_compute_regression_metrics():
     m = compute_regression_metrics([100.0, 200.0], [110.0, 180.0])
     assert m["mae"] == pytest.approx(15.0)
     assert m["mdape"] == pytest.approx(10.0)
+    assert m["rmse"] == pytest.approx(np.sqrt((100.0 + 400.0) / 2))
+    assert m["r2"] == pytest.approx(1.0 - (500.0 / 5000.0))
 
 
 def test_load_current_data_jsonl(tmp_path):
@@ -63,8 +65,8 @@ def test_load_current_data_jsonl(tmp_path):
                 "land_area": 120.0,
                 "building_area": 140.0,
             },
-            "output": 2_100_000_000.0,
-            "timestamp": "2026-12-10T09:00:00Z",
+            "output": {"prediksi_harga": 2_100_000_000.0, "model_version": "1"},
+            "time": "2026-12-10T09:00:00Z",
             "model_version": "1",
         }
     ]
@@ -92,7 +94,8 @@ def test_generate_drift_report_creates_html_and_summary(tmp_path):
     assert html_out.exists() and html_out.stat().st_size > 0
     assert json_out.exists()
     assert summary["max_psi"] > 0.2
-    assert "mae_new" in summary and "mdape_new" in summary
+    assert summary["main_features"] == ["land_area", "building_area", "district"]
+    assert all(k in summary for k in ("mae_new", "mdape_new", "rmse_new", "r2_new"))
 
 
 def test_evaluate_trigger_rules():
@@ -108,11 +111,18 @@ def test_evaluate_trigger_rules():
 
 
 def test_check_trigger_cli_reads_summary(tmp_path, capsys):
-    summary_file = tmp_path / "drift_summary.json"
-    summary_file.write_text(
+    retrain_file = tmp_path / "drift_retrain.json"
+    retrain_file.write_text(
         json.dumps({"max_psi": 0.35, "mae_new": 120.0, "mae_val": 100.0}),
         encoding="utf-8",
     )
-    trigger_main(["--summary", str(summary_file)])
-    out = capsys.readouterr().out
-    assert out.startswith("RETRAIN")
+    trigger_main(["--summary", str(retrain_file)])
+    assert capsys.readouterr().out.startswith("RETRAIN")
+
+    ok_file = tmp_path / "drift_ok.json"
+    ok_file.write_text(
+        json.dumps({"max_psi": 0.05, "mae_new": 104.0, "mae_val": 100.0}),
+        encoding="utf-8",
+    )
+    trigger_main(["--summary", str(ok_file)])
+    assert capsys.readouterr().out.strip() == "OK"
