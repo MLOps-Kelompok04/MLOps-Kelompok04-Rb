@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: >
           pip install
-          pandas numpy scikit-learn xgboost pyyaml matplotlib
+          "pandas<3" numpy scikit-learn xgboost pyyaml matplotlib
           pandera evidently mlflow fastapi pydantic httpx
           pytest ruff
       - name: Lint
