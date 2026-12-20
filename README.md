@@ -309,3 +309,24 @@ Repository proyek:
 https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb
 
 Panduan kontribusi dan alur kerja Git dapat dilihat pada [CONTRIBUTING.md](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/blob/main/CONTRIBUTING.md).
+
+## 11. Keterbatasan Integrasi dan Pengujian
+
+Pada tahap akhir implementasi, MLflow Tracking Server mengalami kendala startup saat dijalankan melalui Docker Compose. Proses server tetap berjalan dengan penggunaan CPU tinggi, tetapi port 5000 belum dapat diakses.
+
+Komponen yang telah berhasil:
+- API Serving K4 pernah berhasil diuji menggunakan model versi 1.
+- Endpoint `/health` dan `/predict` berhasil dijalankan.
+- Validasi input tidak valid menghasilkan HTTP 422.
+- Request log berhasil mencatat aktivitas prediksi.
+- Retraining model versi 2 berhasil dilakukan.
+- Model versi 2 berhasil dipromosikan menjadi alias `champion`.
+- Evaluasi menunjukkan perbaikan MAE sebesar 9,5% pada data baru.
+
+Keterbatasan yang belum terselesaikan:
+- Startup MLflow Server di Docker belum berhasil diverifikasi.
+- API Docker belum terbukti memuat model versi 2.
+- Pengujian reload API setelah pergantian alias `champion` belum selesai.
+
+Database dan artefak MLflow tetap dipertahankan agar proses integrasi dan pengujian dapat dilanjutkan tanpa mengulang retraining dan promosi model.
+
