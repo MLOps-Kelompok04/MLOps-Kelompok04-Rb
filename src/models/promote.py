@@ -16,7 +16,7 @@ Hasilnya dicatat di:
 """
 import argparse
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlflow
@@ -131,7 +131,7 @@ def main(argv=None):
     append_decision_log(
         report_dir / "promotion_log.jsonl",
         {
-            "waktu_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "waktu_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             "model": name,
             "champion_lama": str(v1.version),
             "challenger": str(v2.version),
