@@ -88,7 +88,7 @@ dvc pull
 Jalankan pipeline data:
 
 ```bash
-python -m dvc repro
+dvc repro
 ```
 
 ### 4.3 Menjalankan MLflow
@@ -234,7 +234,18 @@ v2 dilatih ulang dengan hiperparameter v1 pada data train ditambah separuh batch
 
 **Batch baru (holdout)**
 
-| Metrik | v1 | v2 |
+### 6.1 Evaluasi pada Data Test Lama
+
+| Metrik | v1 (Champion) | v2 (Challenger) |
+|---|---:|---:|
+| MAE (Rp miliar) | 2,211 | 2,160 |
+| MdAPE (%) | 16,5 | 16,3 |
+| RMSE (Rp miliar) | 5,341 | 5,142 |
+| R² | 0,794 | 0,809 |
+
+### 6.2 Evaluasi pada Batch Data Baru
+
+| Metrik | v1 (Champion) | v2 (Challenger) |
 |---|---:|---:|
 | MAE (Rp miliar) | 4,618 | 4,172 |
 | MdAPE (%) | 24,2 | 21,9 |
