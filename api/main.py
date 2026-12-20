@@ -1,15 +1,16 @@
+
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlflow
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from mlflow import MlflowClient
+from mlflow.exceptions import MlflowException
 
 from api.schemas import RumahInput
-
 
 app = FastAPI(
     title="API Prediksi Harga Rumah Jakarta",
@@ -49,7 +50,12 @@ def load_model():
         model = loaded_model
         model_version = registered_model.version
 
-    except Exception as error:
+    except (
+        MlflowException,
+        OSError,
+        ValueError,
+        ImportError,
+    ) as error:
         model = None
         model_version = None
         print(f"Gagal memuat model MLflow: {error}")
@@ -78,9 +84,7 @@ def predict(data: RumahInput):
 
     try:
         input_data = data.model_dump()
-
         input_df = pd.DataFrame([input_data])
-
         prediction = float(model.predict(input_df)[0])
 
         if prediction < 0:
@@ -96,7 +100,7 @@ def predict(data: RumahInput):
         log_data = {
             "input": input_data,
             "output": response,
-            "time": datetime.now(timezone.utc).isoformat(),
+            "time": datetime.now(UTC).isoformat(),
             "model_version": model_version,
         }
 
@@ -107,8 +111,8 @@ def predict(data: RumahInput):
 
     except HTTPException:
         raise
-    except Exception as error:
+    except (ValueError, TypeError, OSError, MlflowException) as error:
         raise HTTPException(
             status_code=500,
-            detail=f"Gagal melakukan prediksi: {str(error)}",
+            detail=f"Gagal melakukan prediksi: {error!s}",
         )
