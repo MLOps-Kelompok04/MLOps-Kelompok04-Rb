@@ -111,9 +111,28 @@ Jalankan proses training:
 python -m src.models.train --skip-tuning --tracking-uri http://localhost:5000
 ```
 
-Model terbaik dicatat pada MLflow dan didaftarkan ke Model Registry dengan nama `harga-rumah` serta alias `champion`.
+Model terbaik dicatat pada MLflow. Setelah itu daftarkan model ke Model Registry dengan nama `harga-rumah` serta alias `champion`:
 
-### 4.5 Menjalankan Serving API
+```bash
+python -m src.models.register
+```
+
+### 4.5 Retraining dan Promosi Model
+
+Retraining melatih model v2 dengan hiperparameter v1 pada data latih ditambah sebagian batch data baru, lalu mendaftarkannya sebagai `challenger`. Skrip promosi membandingkan v2 dengan v1 dan memindahkan alias `champion` ke v2 hanya jika kriteria terpenuhi:
+
+```bash
+python -m src.models.retrain
+python -m src.models.promote
+```
+
+Kriteria promosi (ditetapkan sebelum eksperimen):
+- MAE v2 pada data baru turun minimal 5% dibanding v1.
+- MAE v2 pada test set lama tidak memburuk lebih dari 3%.
+
+Keputusan dan perbandingan lengkap tersimpan di `reports/v1_vs_v2.md` dan `reports/promotion_log.jsonl`. Informasi model ada di [MODEL_CARD.md](MODEL_CARD.md).
+
+### 4.6 Menjalankan Serving API
 
 Jalankan layanan API:
 
@@ -155,33 +174,87 @@ Informasi eksperimen dan model dapat dilihat melalui MLflow UI:
 
 http://localhost:5000
 
-**Dokumentasi bukti eksperimen dan Model Registry:** TODO — tambahkan screenshot MLflow.
+### Bukti eksperimen dan Model Registry
+
+Eksperimen `harga-rumah-jakarta` memuat 25 run: 7 model dasar, 1 run induk Optuna dengan 15 trial bersarang, model terbaik `tuned_rf`, dan `retrain_v2`. Setiap run mencatat parameter, metrik (train, validasi, test), tag `data_hash` dan `git_commit`, serta artefak (`residuals.png`, `pred_vs_actual.png`, `feature_importance.png`).
+
+**Daftar run eksperimen**
+
+![Daftar run MLflow](docs/mlflow_runs.png)
+
+**Detail run retraining `retrain_v2`**
+
+![Detail retrain_v2](docs/mlflow_retrain_v2.png)
+
+**Model Registry `harga-rumah`**: v2 memegang alias `champion`, v1 tanpa alias.
+
+![Model Registry harga-rumah](docs/mlflow_registry.png)
+
+**Perbandingan v1 (`tuned_rf`) dan v2 (`retrain_v2`)**
+
+![Perbandingan v1 dan v2](docs/mlflow_compare.png)
+
+Kolom kiri adalah `retrain_v2` (v2) dan kolom kanan adalah `tuned_rf` (v1).
+
+Tag `new_batch_hash`, `new_batch_rows_used` (902), dan `parent_version` (1) hanya ada pada v2 sebagai bukti retraining.
+
+![Tag v1 dan v2](docs/mlflow_tags.png)
 
 ## 6. Hasil Eksperimen Model
 
-Perbandingan performa model versi 1 (v1) dan versi 2 (v2) dilakukan menggunakan metrik evaluasi berikut:
+### 6.1 Pemilihan model v1
+
+Model dibandingkan dengan **MAE validasi** (data test tidak dipakai untuk memilih model).
+
+| Model | MAE validasi (Rp miliar) |
+|---|---:|
+| Baseline median | 5,766 |
+| Ridge tanpa log target | 4,066 |
+| Ridge dengan log target | 2,312 |
+| RandomForest kecil | 2,022 |
+| XGBoost kecil | 2,079 |
+| RandomForest besar | 1,981 |
+| XGBoost besar | 1,983 |
+| **RandomForest + Optuna (v1, `tuned_rf`)** | **1,977** |
+
+MAE test v1 adalah Rp2,211 miliar, sekitar 36,8% dari baseline (Rp6,000 miliar), sehingga memenuhi syarat masuk registry (<= 85% dari baseline).
+
+### 6.2 Perbandingan v1 dan v2
+
+v2 dilatih ulang dengan hiperparameter v1 pada data train ditambah separuh batch baru (902 baris). Separuh lainnya (903 baris) disisihkan sebagai uji agar perbandingan adil. Batch baru adalah simulasi drift, bukan data nyata bulan berikutnya.
+
+**Test set lama**
 
 | Metrik | v1 | v2 |
 |---|---:|---:|
-| MAE | TODO | TODO |
-| MdAPE | TODO | TODO |
-| RMSE | TODO | TODO |
-| R² | TODO | TODO |
+| MAE (Rp miliar) | 2,211 | 2,160 |
+| MdAPE (%) | 16,5 | 16,3 |
+| RMSE (Rp miliar) | 5,341 | 5,142 |
+| R² | 0,794 | 0,809 |
 
-Keterangan:
+**Batch baru (holdout)**
+
+| Metrik | v1 | v2 |
+|---|---:|---:|
+| MAE (Rp miliar) | 4,618 | 4,172 |
+| MdAPE (%) | 24,2 | 21,9 |
+| RMSE (Rp miliar) | 9,759 | 9,015 |
+| R² | 0,725 | 0,765 |
+
+MAE pada data baru turun 9,7% (syarat >= 5%) dan MAE pada test lama membaik 2,3% (batas memburuk <= 3%), sehingga **v2 dipromosikan menjadi champion**. Durasi retraining 7,7 detik.
+
+Keterangan metrik:
 - MAE mengukur rata-rata kesalahan absolut prediksi.
 - MdAPE mengukur median persentase kesalahan absolut.
 - RMSE memberikan penalti lebih besar terhadap kesalahan prediksi yang besar.
 - R² mengukur proporsi variasi target yang dapat dijelaskan model.
-
-**Catatan:** Nilai metrik harus diisi berdasarkan hasil eksperimen aktual pada MLflow, bukan perkiraan.
 
 ## 7. Pembagian Tugas
 
 | Nama Anggota | NIM | Fokus Tugas | Branch |
 |---|---|---|---|
 | Refa Destiny Pranata | 123450016 | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
-| TODO | TODO | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
+| Aditya Taufiqurohman | 123450032 | Eksperimen, Optuna, MLflow, registry, retraining, promosi | `123450032` |
 | Dharu Cahyoaji | 123450023 | FastAPI, Docker, Compose, logging request | `123450023` |
 | Ridho Benedictus Togi Manik | 123450060 | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |
 
@@ -197,7 +270,7 @@ Pengembangan proyek mengacu pada dokumentasi resmi dan sumber berikut:
 - [Docker Documentation](https://docs.docker.com/)
 - [Scikit-learn Documentation](https://scikit-learn.org/stable/)
 
-**Penggunaan AI Assistant:** TODO — cantumkan nama AI assistant dan bentuk bantuan yang digunakan sesuai ketentuan akademik.
+**Penggunaan AI Assistant:** Claude (Anthropic) digunakan sebagai asisten untuk bagian eksperimen, registry, retraining, dan promosi model (Aditya Taufiqurohman): membantu menyusun kerangka kode `train.py`, `register.py`, `retrain.py`, `promote.py`, menjelaskan konsep, membantu debugging, dan menyusun draf dokumentasi. Seluruh kode dijalankan, diuji, dan diperiksa oleh anggota kelompok, dan hasil angka diambil dari run MLflow aktual.
 
 ## 9. CI/CD dan Pengujian
 
