@@ -88,7 +88,7 @@ dvc pull
 Jalankan pipeline data:
 
 ```bash
-python -m dvc repro
+dvc repro
 ```
 
 ### 4.3 Menjalankan MLflow
@@ -159,29 +159,44 @@ http://localhost:5000
 
 ## 6. Hasil Eksperimen Model
 
-Perbandingan performa model versi 1 (v1) dan versi 2 (v2) dilakukan menggunakan metrik evaluasi berikut:
+Evaluasi dilakukan untuk membandingkan performa model versi 1 (v1) sebagai champion awal dan model versi 2 (v2) sebagai challenger hasil retraining. Pengujian dilakukan menggunakan data test lama dan batch data baru.
 
-| Metrik | v1 | v2 |
+### 6.1 Evaluasi pada Data Test Lama
+
+| Metrik | v1 (Champion) | v2 (Challenger) |
 |---|---:|---:|
-| MAE | TODO | TODO |
-| MdAPE | TODO | TODO |
-| RMSE | TODO | TODO |
-| R² | TODO | TODO |
+| MAE (Rp miliar) | 2,211 | 2,160 |
+| MdAPE (%) | 16,5 | 16,3 |
+| RMSE (Rp miliar) | 5,341 | 5,142 |
+| R² | 0,794 | 0,809 |
 
-Keterangan:
-- MAE mengukur rata-rata kesalahan absolut prediksi.
-- MdAPE mengukur median persentase kesalahan absolut.
-- RMSE memberikan penalti lebih besar terhadap kesalahan prediksi yang besar.
-- R² mengukur proporsi variasi target yang dapat dijelaskan model.
+### 6.2 Evaluasi pada Batch Data Baru
 
-**Catatan:** Nilai metrik harus diisi berdasarkan hasil eksperimen aktual pada MLflow, bukan perkiraan.
+| Metrik | v1 (Champion) | v2 (Challenger) |
+|---|---:|---:|
+| MAE (Rp miliar) | 4,618 | 4,172 |
+| MdAPE (%) | 24,2 | 21,9 |
+| RMSE (Rp miliar) | 9,759 | 9,015 |
+| R² | 0,725 | 0,765 |
+
+### 6.3 Kesimpulan Evaluasi
+
+Model v2 menunjukkan peningkatan performa dibandingkan v1 pada kedua data evaluasi. Pada batch data baru, MAE mengalami penurunan sebesar 9,7%, sedangkan pada data test lama MAE membaik sebesar 2,3%.
+
+Berdasarkan hasil evaluasi tersebut, model v2 memenuhi kriteria promosi yang ditetapkan dan berhasil dipromosikan menjadi champion pada MLflow Model Registry.
+
+Keterangan metrik:
+- **MAE (Mean Absolute Error):** rata-rata kesalahan absolut prediksi.
+- **MdAPE (Median Absolute Percentage Error):** median persentase kesalahan absolut.
+- **RMSE (Root Mean Squared Error):** akar rata-rata kuadrat kesalahan prediksi.
+- **R² (Coefficient of Determination):** ukuran kemampuan model dalam menjelaskan variasi target.
 
 ## 7. Pembagian Tugas
 
 | Nama Anggota | NIM | Fokus Tugas | Branch |
 |---|---|---|---|
 | Refa Destiny Pranata | 123450016 | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
-| TODO | TODO | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
+| Aditya Taufiqurahman | 123450032 | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
 | Dharu Cahyoaji | 123450023 | FastAPI, Docker, Compose, logging request | `123450023` |
 | Ridho Benedictus Togi Manik | 123450060 | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |
 
