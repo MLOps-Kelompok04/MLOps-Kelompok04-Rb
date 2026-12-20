@@ -2,61 +2,220 @@
 
 [![CI](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/actions/workflows/ci.yml/badge.svg)](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/actions/workflows/ci.yml)
 
-Project Akhir Machine Learning Operations (MLOps), Sains Data ITERA.
-Kelompok 04.
+Project Akhir Machine Learning Operations (MLOps), Program Studi Sains Data, Institut Teknologi Sumatera. Kelompok 04.
 
-## 1. Deskripsi masalah
+## 1. Deskripsi Masalah
 
-Calon pembeli, penjual, dan agen properti sulit menentukan harga wajar sebuah rumah.
-Model regresi memberi estimasi harga dari atribut rumah (luas tanah, luas bangunan,
-kamar tidur, kamar mandi, carport, kecamatan, kota).
+Calon pembeli, penjual, dan agen properti sering mengalami kesulitan dalam menentukan harga wajar sebuah rumah. Model machine learning dikembangkan untuk memberikan estimasi harga rumah berdasarkan karakteristik properti, seperti luas tanah, luas bangunan, jumlah kamar tidur, jumlah kamar mandi, carport, kecamatan, dan kota.
 
-Pengguna model: agen properti atau platform listing yang butuh estimasi harga awal.
+Sistem ini ditujukan bagi agen properti maupun platform listing properti yang membutuhkan estimasi harga awal sebagai bahan pertimbangan.
 
 ## 2. Dataset
 
-- Berkas: `jakarta_house.csv` (10.000 baris, 9 kolom)
-- Sumber: [Jakarta House Price Dataset (Kaggle)](https://www.kaggle.com/datasets/abiyyurasyiq/jakarta-house-price-dataset)
-- Lisensi: MIT License
-- Kolom: `price`, `district`, `city`, `bed_rooms`, `bath_rooms`, `carport`, `land_area`, `building_area`
-- Data mentah TIDAK disimpan di Git, tetapi dilacak DVC (lihat `data/README.md`).
+Dataset yang digunakan adalah Jakarta House Price Dataset dari Kaggle.
 
-## 3. Arsitektur pipeline
+- **Nama berkas:** `jakarta_house.csv`
+- **Jumlah data:** 10.000 baris
+- **Jumlah kolom:** 9 kolom
+- **Sumber:** [Jakarta House Price Dataset – Kaggle](https://www.kaggle.com/datasets/abiyyurasyiq/jakarta-house-price-dataset)
+- **Lisensi:** MIT License
 
-TODO: tempel diagram (Data -> Eksperimen -> Registry -> Serving -> Monitoring -> Retraining).
+Atribut dataset:
 
-## 4. Cara menjalankan dari nol
+| Kolom | Keterangan |
+|---|---|
+| `price` | Harga rumah |
+| `district` | Kecamatan |
+| `city` | Kota |
+| `bed_rooms` | Jumlah kamar tidur |
+| `bath_rooms` | Jumlah kamar mandi |
+| `carport` | Jumlah carport |
+| `land_area` | Luas tanah |
+| `building_area` | Luas bangunan |
+
+Data mentah tidak disimpan langsung di GitHub, tetapi dikelola menggunakan Data Version Control (DVC). Informasi pengelolaan dataset dapat dilihat pada `data/README.md`.
+
+## 3. Arsitektur Pipeline MLOps
+
+Pipeline proyek mengintegrasikan pengelolaan data, eksperimen machine learning, model registry, serving, monitoring, dan retraining.
+
+```mermaid
+flowchart LR
+    A[Dataset Rumah Jakarta] --> B[DVC]
+    B --> C[Data Validation dan Preprocessing]
+    C --> D[Training dan Hyperparameter Tuning]
+    D --> E[MLflow Tracking]
+    E --> F[MLflow Model Registry]
+    F --> G[FastAPI Serving]
+    G --> H[Docker Compose]
+    H --> I[Monitoring Evidently]
+    I --> J[Retraining]
+    J --> D
+```
+
+## 4. Cara Menjalankan Project
+
+### 4.1 Persiapan
+
+Pastikan perangkat telah memiliki:
+- Git
+- Python
+- Docker Desktop
+- Docker Compose
+
+Clone repository:
 
 ```bash
 git clone https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb.git
 cd MLOps-Kelompok04-Rb
-pip install -r requirements.txt
-dvc pull
-docker compose up
 ```
 
-(Bagian `dvc pull` dan `docker compose up` akan berfungsi setelah tahap data dan serving selesai.)
+Install dependencies:
 
-## 5. Tracking MLflow
+```bash
+pip install -r requirements.txt
+pip install dvc-gdrive
+```
 
-TODO: tautan/screenshot MLflow.
+### 4.2 Mengambil Dataset
 
-## 6. Hasil v1 vs v2
+Ambil dataset yang telah dilacak menggunakan DVC:
 
-TODO: tabel perbandingan metrik (MAE, MdAPE, RMSE, R2) v1 vs v2.
+```bash
+dvc pull
+```
 
-## 7. Pembagian tugas
+Jalankan pipeline data:
 
-| Anggota | Fokus | Branch |
+```bash
+python -m dvc repro
+```
+
+### 4.3 Menjalankan MLflow
+
+Jalankan layanan MLflow:
+
+```bash
+docker compose up -d mlflow
+```
+
+MLflow dapat diakses melalui:
+
+http://localhost:5000
+
+### 4.4 Training dan Registrasi Model
+
+Jalankan proses training:
+
+```bash
+python -m src.models.train --skip-tuning --tracking-uri http://localhost:5000
+```
+
+Model terbaik dicatat pada MLflow dan didaftarkan ke Model Registry dengan nama `harga-rumah` serta alias `champion`.
+
+### 4.5 Menjalankan Serving API
+
+Jalankan layanan API:
+
+```bash
+docker compose up -d --build api
+```
+
+Endpoint API:
+
+| Endpoint | Metode | Keterangan |
 |---|---|---|
-| A (Refa Destiny Pranata) | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
-| B (TODO nama) | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
-| C (TODO nama) | FastAPI, Docker, Compose, logging request | `feat/api` |
-| D (Ridho Benedictus Togi Manik) | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |
+| `/health` | GET | Memeriksa status API dan model |
+| `/predict` | POST | Melakukan prediksi harga rumah |
+| `/docs` | GET | Dokumentasi interaktif API |
 
-Semua anggota ikut menulis README dan slide serta saling mereview PR.
-Alur kerja Git: lihat [CONTRIBUTING.md](CONTRIBUTING.md).
+Akses dokumentasi API:
 
-## 8. Sumber kode tutorial / AI assistant
+http://localhost:8000/docs
 
-TODO: cantumkan bila ada (wajib menurut aturan akademik).
+Untuk menghentikan layanan:
+
+```bash
+docker compose down
+```
+
+**Catatan:** Pengambilan data DVC membutuhkan konfigurasi akses remote Google Drive. Urutan training dan serving juga mengharuskan model sudah tersedia di MLflow Registry dengan alias `champion`.
+
+## 5. MLflow Tracking dan Model Registry
+
+MLflow digunakan untuk mencatat eksperimen machine learning, menyimpan parameter, metrik, dan artefak model, serta mengelola model melalui Model Registry.
+
+Model yang digunakan oleh layanan API diambil melalui:
+
+```text
+models:/harga-rumah@champion
+```
+
+Informasi eksperimen dan model dapat dilihat melalui MLflow UI:
+
+http://localhost:5000
+
+**Dokumentasi bukti eksperimen dan Model Registry:** TODO — tambahkan screenshot MLflow.
+
+## 6. Hasil Eksperimen Model
+
+Perbandingan performa model versi 1 (v1) dan versi 2 (v2) dilakukan menggunakan metrik evaluasi berikut:
+
+| Metrik | v1 | v2 |
+|---|---:|---:|
+| MAE | TODO | TODO |
+| MdAPE | TODO | TODO |
+| RMSE | TODO | TODO |
+| R² | TODO | TODO |
+
+Keterangan:
+- MAE mengukur rata-rata kesalahan absolut prediksi.
+- MdAPE mengukur median persentase kesalahan absolut.
+- RMSE memberikan penalti lebih besar terhadap kesalahan prediksi yang besar.
+- R² mengukur proporsi variasi target yang dapat dijelaskan model.
+
+**Catatan:** Nilai metrik harus diisi berdasarkan hasil eksperimen aktual pada MLflow, bukan perkiraan.
+
+## 7. Pembagian Tugas
+
+| Nama Anggota | NIM | Fokus Tugas | Branch |
+|---|---|---|---|
+| Refa Destiny Pranata | 123450016 | Data, DVC, validasi, split, simulasi batch baru | `123450016` |
+| TODO | TODO | Eksperimen, Optuna, MLflow, registry, promosi | `feat/training` |
+| Dharu Cahyoaji | 123450023 | FastAPI, Docker, Compose, logging request | `123450023` |
+| Ridho Benedictus Togi Manik | 123450060 | CI/CD, test suite, monitoring Evidently, trigger | `123450060` |
+
+Seluruh anggota berkontribusi dalam penyusunan dokumentasi, slide presentasi, dan proses review Pull Request.
+
+## 8. Sumber Kode, Tutorial, dan AI Assistant
+
+Pengembangan proyek mengacu pada dokumentasi resmi dan sumber berikut:
+
+- [MLflow Documentation](https://mlflow.org/docs/latest/index.html)
+- [DVC Documentation](https://dvc.org/doc)
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Docker Documentation](https://docs.docker.com/)
+- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+
+**Penggunaan AI Assistant:** TODO — cantumkan nama AI assistant dan bentuk bantuan yang digunakan sesuai ketentuan akademik.
+
+## 9. CI/CD dan Pengujian
+
+Repository menggunakan GitHub Actions untuk menjalankan pemeriksaan otomatis terhadap kode dan proses pembangunan Docker image.
+
+Pemeriksaan CI meliputi:
+- Linting menggunakan Ruff.
+- Pengujian kode melalui test suite.
+- Docker image build.
+
+Status CI dapat dilihat melalui:
+
+[GitHub Actions – CI Workflow](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/actions/workflows/ci.yml)
+
+## 10. Repository
+
+Repository proyek:
+
+https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb
+
+Panduan kontribusi dan alur kerja Git dapat dilihat pada [CONTRIBUTING.md](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/blob/main/CONTRIBUTING.md).
