@@ -16,7 +16,7 @@ jobs:
         run: >
           pip install
           pandas numpy scikit-learn xgboost pyyaml matplotlib
-          pandera evidently fastapi pydantic httpx
+          pandera evidently mlflow fastapi pydantic httpx
           pytest ruff
       - name: Lint
         run: ruff check .

@@ -280,17 +280,23 @@ Pengembangan proyek mengacu pada dokumentasi resmi dan sumber berikut:
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
 - [Docker Documentation](https://docs.docker.com/)
 - [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+- [Evidently Documentation](https://docs.evidentlyai.com/)
 
 **Penggunaan AI Assistant:** Claude (Anthropic) digunakan sebagai asisten untuk bagian eksperimen, registry, retraining, dan promosi model (Aditya Taufiqurohman): membantu menyusun kerangka kode `train.py`, `register.py`, `retrain.py`, `promote.py`, menjelaskan konsep, membantu debugging, dan menyusun draf dokumentasi. Seluruh kode dijalankan, diuji, dan diperiksa oleh anggota kelompok, dan hasil angka diambil dari run MLflow aktual.
 
-## 9. CI/CD dan Pengujian
+## 9. CI/CD, Pengujian, dan Monitoring
 
 Repository menggunakan GitHub Actions untuk menjalankan pemeriksaan otomatis terhadap kode dan proses pembangunan Docker image.
 
 Pemeriksaan CI meliputi:
-- Linting menggunakan Ruff.
-- Pengujian kode melalui test suite.
-- Docker image build.
+- Linting menggunakan Ruff (`ruff check .`).
+- Pengujian unit, model, monitoring, dan API melalui `pytest`.
+- Docker image build (`docker build`).
+
+Monitoring data drift dan kinerja model menggunakan Evidently (`src/monitoring/drift_report.py` dan `src/monitoring/check_trigger.py`):
+- **Fitur utama yang dipantau:** `land_area`, `building_area`, `district`.
+- **Aturan pemicu retraining:** mencetak `RETRAIN` bila `PSI > 0,2` pada fitur utama atau `MAE` batch baru naik `> 10%` dibanding `MAE` validasi `v1`; jika tidak, mencetak `OK`.
+- **Keluaran:** laporan HTML Evidently disimpan di `reports/drift_report.html` dan ringkasan metrik (`MAE`, `MdAPE`, `RMSE`, `R²`, serta `PSI`) di `reports/drift_summary.json`.
 
 Status CI dapat dilihat melalui:
 
