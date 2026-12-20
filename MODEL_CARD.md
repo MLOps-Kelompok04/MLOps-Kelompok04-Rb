@@ -70,8 +70,10 @@ memburuk <= 3%), sehingga **v2 dipromosikan menjadi champion**. Tabel lengkap da
 - Model tidak memakai informasi lokasi detail (jalan, akses, kondisi bangunan).
 
 ## Risiko bias
-- Wilayah dengan sedikit data (TODO: sebutkan kota/kecamatan paling sedikit dari laporan split)
-  bisa diprediksi kurang akurat.
+- Wilayah dengan sedikit data bisa diprediksi kurang akurat. Pada data latih, Jakarta Pusat hanya
+  190 baris (Jakarta Selatan 1.307, Jakarta Barat 1.242, Jakarta Utara 821, Jakarta Timur 770).
+  Banyak kecamatan hanya muncul 1 kali (misalnya Duta Garden, Tanjung Priok, Pondok Ranggon,
+  Roxy, Simprug Garden), sehingga estimasi untuk kecamatan itu kurang andal.
 - Harga penawaran dapat dipengaruhi cara penjual memasarkan, sehingga estimasi cenderung mengikuti
   kebiasaan penawaran, bukan nilai wajar.
 - Model hanya valid untuk DKI Jakarta dan rentang harga yang lolos cleaning.
