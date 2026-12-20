@@ -24,8 +24,8 @@ boleh dipakai sendiri untuk keputusan jual-beli, kredit, atau pajak.
   dikembalikan ke Rupiah (`expm1`).
 - Algoritma yang dibandingkan: baseline median (Dummy), Ridge, RandomForest, XGBoost.
   Pemenang dipilih dari **MAE validasi**; data test tidak dipakai untuk memilih model.
-- Model v1: RandomForest hasil Optuna (15 trial): `n_estimators=492`, `max_depth=23`,
-  `min_samples_leaf=1`, `max_features=0.687`.
+- Model v1: RandomForest hasil Optuna (15 trial): `n_estimators=341`, `max_depth=23`,
+  `min_samples_leaf=1`, `max_features=0.979`.
 
 ## Metrik
 MAE adalah metrik utama karena mudah dibaca dalam Rupiah dan tidak terlalu dikuasai outlier
@@ -37,21 +37,34 @@ seperti RMSE.
 | Ridge tanpa log target | Rp4,07 miliar |
 | Ridge dengan log target | Rp2,31 miliar |
 | RandomForest (kecil / besar) | Rp2,02 / Rp1,98 miliar |
-| XGBoost (kecil / besar) | Rp2,09 / Rp2,00 miliar |
-| **RandomForest + Optuna (v1)** | **Rp1,96 miliar** |
+| XGBoost (kecil / besar) | Rp2,08 / Rp1,98 miliar |
+| **RandomForest + Optuna (v1)** | **Rp1,98 miliar** |
 
 Pada data test: MAE v1 **Rp2,21 miliar** berbanding baseline **Rp6,00 miliar**
 (sekitar 37% dari baseline; syarat masuk registry adalah <= 85%).
-MdAPE, RMSE, dan R2 pada test: TODO (salin dari run `tuned_rf` di MLflow).
+Metrik v1 lain pada test: MdAPE 16,5%, RMSE Rp5,34 miliar, R2 0,794.
 
-Perbandingan v1 dan v2 setelah retraining: TODO (diisi setelah `retrain` dan `promote` dijalankan).
+### Perbandingan v1 dan v2 setelah retraining
+v2 dilatih ulang dengan hiperparameter v1 pada data train ditambah separuh batch baru
+(5.232 baris). Separuh batch lainnya (903 baris) disisihkan sebagai uji agar perbandingan adil.
+
+| Model | Data evaluasi | MAE (Rp miliar) | MdAPE (%) | RMSE (Rp miliar) | R2 |
+|---|---|---|---|---|---|
+| v1 | batch baru (holdout) | 4,618 | 24,2 | 9,759 | 0,725 |
+| v2 | batch baru (holdout) | 4,172 | 21,9 | 9,015 | 0,765 |
+| v1 | test lama | 2,211 | 16,5 | 5,341 | 0,794 |
+| v2 | test lama | 2,160 | 16,3 | 5,142 | 0,809 |
+
+MAE pada data baru turun 9,7% (syarat >= 5%) dan MAE pada test lama membaik 2,3% (batas
+memburuk <= 3%), sehingga **v2 dipromosikan menjadi champion**. Tabel lengkap dan keputusan ada di
+`reports/v1_vs_v2.md` dan `reports/promotion_log.jsonl`.
 
 ## Keterbatasan
 - Tidak ada kolom waktu, sehingga model tidak bisa mengikuti tren harga dan tidak bisa
   dievaluasi berdasarkan urutan waktu.
 - Harga pada data kemungkinan besar harga penawaran (listing) hasil pengumpulan data, bukan
   harga transaksi.
-- Galat rata-rata masih sekitar Rp2 miliar. Gunakan hasilnya sebagai rentang kasar, bukan angka pasti.
+- Galat rata-rata masih sekitar Rp2 miliar pada data lama dan sekitar Rp4 miliar pada data baru yang bergeser. Gunakan hasilnya sebagai rentang kasar, bukan angka pasti.
 - Batch data baru untuk retraining adalah **simulasi** (komposisi kota dan harga digeser sesuai
   `params.yaml`), bukan data nyata bulan berikutnya.
 - Model tidak memakai informasi lokasi detail (jalan, akses, kondisi bangunan).
