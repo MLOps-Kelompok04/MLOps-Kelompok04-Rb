@@ -310,6 +310,12 @@ https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb
 
 Panduan kontribusi dan alur kerja Git dapat dilihat pada [CONTRIBUTING.md](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/blob/main/CONTRIBUTING.md).
 
+### Video Demo
+
+Video demonstrasi proyek Prediksi Harga Rumah DKI Jakarta dengan Implementasi MLOps dapat diakses melalui Google Drive:
+
+**[Video Demo MLOps Kelompok 04 – Google Drive](https://drive.google.com/drive/folders/1np32PYUAxn5WXjydJz4IrbjiQUJAiDOq?usp=drive_link)**
+
 ## 11. Keterbatasan Integrasi dan Pengujian
 
 Pada tahap akhir implementasi, MLflow Tracking Server mengalami kendala startup saat dijalankan melalui Docker Compose. Proses server tetap berjalan dengan penggunaan CPU tinggi, tetapi port 5000 belum dapat diakses.
