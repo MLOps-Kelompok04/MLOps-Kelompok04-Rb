@@ -302,7 +302,15 @@ Status CI dapat dilihat melalui:
 
 [GitHub Actions – CI Workflow](https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb/actions/workflows/ci.yml)
 
-## 10. Repository
+## 10. Video Demonstrasi MLOps
+
+Video demonstrasi proyek Prediksi Harga Rumah DKI Jakarta dengan Implementasi MLOps dapat diakses melalui Google Drive berikut:
+
+**[Video Demo MLOps Kelompok 04 – Google Drive](https://drive.google.com/drive/folders/1np32PYUAxn5WXjydJz4IrbjiQUJAiDOq?usp=drive_link)**
+
+Video demonstrasi mencakup implementasi pipeline MLOps, mulai dari eksperimen model, retraining, model registry, deployment API, hingga monitoring dan CI/CD.
+
+## 11. Repository
 
 Repository proyek:
 
